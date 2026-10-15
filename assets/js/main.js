@@ -135,15 +135,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openDrawer() {
     mobileDrawer.classList.add('active');
+    if (mobileMenuBtn) {
+      mobileMenuBtn.classList.add('active');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+    }
     document.body.style.overflow = 'hidden';
   }
 
   function closeDrawer() {
     mobileDrawer.classList.remove('active');
+    if (mobileMenuBtn) {
+      mobileMenuBtn.classList.remove('active');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
     document.body.style.overflow = '';
   }
 
-  if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openDrawer);
+  if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener('click', () => {
+      if (mobileDrawer.classList.contains('active')) {
+        closeDrawer();
+      } else {
+        openDrawer();
+      }
+    });
+  }
   if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
   if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
   drawerLinks.forEach(l => l.addEventListener('click', closeDrawer));
@@ -176,37 +192,37 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'PKTools.tech — Web Utilities Platform',
       url: 'https://pktools.tech',
       images: [
-        'assets/images/projects/pktools/1.png',
-        'assets/images/projects/pktools/2.png',
-        'assets/images/projects/pktools/3.png'
+        'assets/images/projects/pktools/1.webp',
+        'assets/images/projects/pktools/2.webp',
+        'assets/images/projects/pktools/3.webp'
       ]
     },
     duatrends: {
       title: 'Dua Trends — Fashion E-Commerce Store',
       url: 'https://duatrends.com',
       images: [
-        'assets/images/projects/duatrends/1.png',
-        'assets/images/projects/duatrends/2.png',
-        'assets/images/projects/duatrends/3.png'
+        'assets/images/projects/duatrends/1.webp',
+        'assets/images/projects/duatrends/2.webp',
+        'assets/images/projects/duatrends/3.webp'
       ]
     },
     jtechcontrol: {
       title: 'J-Tech Control — Industrial Automation Portal',
       url: 'https://jtechcontrol.com',
       images: [
-        'assets/images/projects/jtechcontrol/1.png',
-        'assets/images/projects/jtechcontrol/2.png',
-        'assets/images/projects/jtechcontrol/3.png'
+        'assets/images/projects/jtechcontrol/1.webp',
+        'assets/images/projects/jtechcontrol/2.webp',
+        'assets/images/projects/jtechcontrol/3.webp'
       ]
     },
     rayyan: {
       title: 'Rayyan Foundation — Humanitarian Web Portal',
       url: 'https://rayyan1-rose.vercel.app',
       images: [
-        'assets/images/projects/rayyan-foundation/4.png',
-        'assets/images/projects/rayyan-foundation/5.png',
-        'assets/images/projects/rayyan-foundation/6.png',
-        'assets/images/projects/rayyan-foundation/7.png'
+        'assets/images/projects/rayyan-foundation/4.webp',
+        'assets/images/projects/rayyan-foundation/5.webp',
+        'assets/images/projects/rayyan-foundation/6.webp',
+        'assets/images/projects/rayyan-foundation/7.webp'
       ]
     }
   };
