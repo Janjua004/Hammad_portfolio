@@ -2041,6 +2041,11 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   .mobile-toggle { display: flex; }
   .btn-outline-nav { display: none; }
 
+  .hero-section {
+    padding-top: 96px;
+    padding-bottom: 54px;
+  }
+
   .experience-item {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -2050,18 +2055,245 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   .work-callout {
     flex-direction: column;
     align-items: flex-start;
+    padding: 24px 20px;
   }
 
   .hero-name {
-    font-size: 2.8rem;
+    font-size: clamp(2.4rem, 8vw, 3.4rem);
   }
 
   .portrait-backplate {
-    max-width: 320px;
-    height: 420px;
+    max-width: min(340px, 86vw);
+    height: min(460px, 56vh);
+    border-radius: 170px 170px var(--radius-lg) var(--radius-lg);
   }
 
   .form-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .hero-top-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .hero-kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.8px;
+  }
+
+  .hero-location {
+    font-size: 0.76rem;
+  }
+
+  .hero-headline-wrap {
+    margin-bottom: 30px;
+  }
+
+  .hero-name {
+    font-size: 2.35rem;
+    line-height: 1.1;
+  }
+
+  .hero-title-role {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .hero-title-role .sep {
+    margin: 0 4px;
+  }
+
+  .hero-bio-card {
+    padding: 22px 18px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-social-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .hero-social-row .social-chip {
+    justify-content: center;
+    padding: 10px 12px;
+  }
+
+  .hero-social-row .social-chip:last-child {
+    grid-column: span 2;
+  }
+
+  .hero-stats-card {
+    padding: 22px 18px;
+  }
+
+  .project-showcase, .project-showcase.showcase-reverse {
+    padding: 20px 16px;
+    gap: 24px;
+  }
+
+  .browser-body {
+    height: 220px;
+  }
+
+  .browser-url {
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .project-headline {
+    font-size: 1.25rem;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+  }
+
+  .project-links {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .project-links .btn {
+    width: 100%;
+  }
+
+  .about-portrait-card {
+    max-width: 100%;
+  }
+
+  .about-portrait-wrap {
+    height: 300px;
+  }
+
+  .about-principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-editorial-card {
+    padding: 24px 16px;
+  }
+
+  .channel-item {
+    padding: 12px 14px;
+  }
+
+  .channel-val {
+    font-size: 0.88rem;
+    word-break: break-all;
+  }
+
+  /* Prevent iOS Safari 16px input zoom bug */
+  .form-field input, .form-field textarea {
+    font-size: 16px;
+  }
+
+  .footer-wrap {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .footer-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  /* Gallery Modal on Mobile */
+  .modal {
+    padding: 10px;
+  }
+
+  .modal-dialog {
+    max-width: 100%;
+  }
+
+  .modal-header {
+    padding: 12px 16px;
+  }
+
+  .modal-title {
+    font-size: 0.98rem;
+  }
+
+  .modal-body {
+    min-height: 220px;
+    max-height: 48vh;
+    padding: 8px;
+  }
+
+  .modal-main-img {
+    max-height: 44vh;
+  }
+
+  .nav-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .prev-arrow { left: 8px; }
+  .next-arrow { right: 8px; }
+
+  .modal-footer {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+  }
+
+  .thumb-strip {
+    justify-content: center;
+    padding: 4px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .thumb-item {
+    width: 52px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-name {
+    font-size: 2.1rem;
+  }
+
+  .portrait-backplate {
+    max-width: 270px;
+    height: 360px;
+  }
+
+  .browser-body {
+    height: 180px;
   }
 }
