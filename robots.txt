@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://janjua004.github.io/Hammad_portfolio/sitemap.xml
+Sitemap: https://hammadjanjua.me/sitemap.xml
