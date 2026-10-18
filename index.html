@@ -10,15 +10,37 @@
   <meta name="title" content="Muhammad Hammad — Full Stack Laravel Developer" />
   <meta name="description" content="Personal portfolio of Muhammad Hammad. Full Stack Developer based in Lahore, Pakistan, specializing in Laravel, PHP, MySQL, React, and E-Commerce systems." />
   <meta name="author" content="Muhammad Hammad" />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="Muhammad Hammad, Muhammad Hammad Janjua, Hammad Janjua, Full Stack Developer Lahore, Laravel Developer Pakistan, Web Developer Lahore, Muhammad Hammad Portfolio, Hammad Developer, Muhammad Hammad Software Engineer, Hammad Janjua Developer" />
+  <link rel="canonical" href="https://janjua004.github.io/Hammad_portfolio/" />
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
+  <!-- Security Headers & Directives -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Muhammad Hammad Portfolio" />
+  <meta property="og:url" content="https://janjua004.github.io/Hammad_portfolio/" />
   <meta property="og:title" content="Muhammad Hammad — Full Stack Laravel Developer" />
-  <meta property="og:description" content="Building production-grade web applications, custom e-commerce platforms, and performant digital products." />
-  <meta property="og:image" content="assets/images/profile/hammad-transparent.png" />
+  <meta property="og:description" content="Personal portfolio of Muhammad Hammad. Full Stack Laravel Developer based in Lahore, Pakistan." />
+  <meta property="og:image" content="https://janjua004.github.io/Hammad_portfolio/assets/images/profile/hammad-transparent.png" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://janjua004.github.io/Hammad_portfolio/" />
+  <meta name="twitter:title" content="Muhammad Hammad — Full Stack Laravel Developer" />
+  <meta name="twitter:description" content="Personal portfolio of Muhammad Hammad. Full Stack Laravel Developer based in Lahore, Pakistan." />
+  <meta name="twitter:image" content="https://janjua004.github.io/Hammad_portfolio/assets/images/profile/hammad-transparent.png" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+
+  <!-- Critical Asset Preloads -->
+  <link rel="preload" as="image" type="image/webp" href="assets/images/profile/hammad-transparent.webp" />
 
   <!-- Google Fonts: Outfit + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,6 +49,63 @@
 
   <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Structured Data: JSON-LD for Google Rich Results & Personal Branding SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://janjua004.github.io/Hammad_portfolio/#person",
+        "name": "Muhammad Hammad",
+        "alternateName": ["Muhammad Hammad Janjua", "Hammad Janjua", "Muhammad Hammad (Janjua)"],
+        "jobTitle": "Full Stack Laravel Developer",
+        "description": "Full Stack Developer based in Lahore, Pakistan, specializing in Laravel, PHP, MySQL, React, and E-Commerce systems.",
+        "url": "https://janjua004.github.io/Hammad_portfolio/",
+        "image": "https://janjua004.github.io/Hammad_portfolio/assets/images/profile/hammad-transparent.png",
+        "email": "hammadjanjua004@gmail.com",
+        "telephone": "+923259964045",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lahore",
+          "addressRegion": "Punjab",
+          "addressCountry": "PK"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "The Superior University"
+        },
+        "knowsAbout": [
+          "Laravel",
+          "PHP",
+          "MySQL",
+          "React.js",
+          "Vue.js",
+          "RESTful APIs",
+          "E-Commerce Architecture",
+          "Web Security",
+          "Database Normalization",
+          "Software Engineering"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/muhammad-hammad-972393240",
+          "https://github.com/Janjua004"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://janjua004.github.io/Hammad_portfolio/#website",
+        "url": "https://janjua004.github.io/Hammad_portfolio/",
+        "name": "Muhammad Hammad — Full Stack Portfolio",
+        "description": "Personal portfolio and selected software engineering works of Muhammad Hammad.",
+        "publisher": {
+          "@id": "https://janjua004.github.io/Hammad_portfolio/#person"
+        }
+      }
+    ]
+  }
+  </script>
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css" />
@@ -890,6 +969,9 @@
                 <label for="userMessage">Message *</label>
                 <textarea id="userMessage" name="message" rows="4" placeholder="Tell me about your project, goals, or requirements..." required></textarea>
               </div>
+
+              <!-- Anti-Spam Honeypot (Security Enhancement) -->
+              <input type="text" name="_honey" id="formHoneypot" style="display:none !important;" tabindex="-1" autocomplete="off" />
 
               <button type="submit" class="btn btn-primary btn-block">
                 <span>Send Message</span>

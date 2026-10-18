@@ -227,6 +227,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // Background Preloader for Project Gallery Images (Zero lag on click)
+  function preloadAllProjectImages() {
+    Object.values(projects).forEach(p => {
+      p.images.forEach(src => {
+        const img = new Image();
+        img.src = src;
+      });
+    });
+  }
+
+  // Preload in idle time so initial page load is lightning fast
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(preloadAllProjectImages, { timeout: 2500 });
+  } else {
+    setTimeout(preloadAllProjectImages, 1500);
+  }
+
   const galleryModal = document.getElementById('galleryModal');
   const modalBackdrop = document.getElementById('modalBackdrop');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
@@ -269,6 +286,14 @@ document.addEventListener('DOMContentLoaded', () => {
       galleryMainImg.src = list[activeIndex];
       galleryMainImg.style.opacity = '1';
     }, 120);
+
+    // Preload next and previous images immediately for smooth switching
+    const nextIdx = (activeIndex + 1) % list.length;
+    const prevIdx = (activeIndex - 1 + list.length) % list.length;
+    const preloadNext = new Image();
+    preloadNext.src = list[nextIdx];
+    const preloadPrev = new Image();
+    preloadPrev.src = list[prevIdx];
 
     // Render thumbnails
     galleryThumbnails.innerHTML = '';
@@ -336,7 +361,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const email = document.getElementById('userEmail').value.trim();
       const subject = document.getElementById('subject').value.trim();
       const message = document.getElementById('userMessage').value.trim();
+      const honeyField = document.getElementById('formHoneypot');
       const submitBtn = contactForm.querySelector('button[type="submit"]');
+
+      // Bot trap: If honeypot is filled, silently discard without notifying spammer
+      if (honeyField && honeyField.value.trim() !== '') {
+        showToast('Message sent successfully!');
+        contactForm.reset();
+        return;
+      }
 
       if (!name || !email || !message) {
         showToast('Please fill out all required fields.');
@@ -362,7 +395,9 @@ document.addEventListener('DOMContentLoaded', () => {
             subject: subject,
             message: message,
             _subject: `[Portfolio Contact] ${subject} from ${name}`,
-            _template: 'table'
+            _template: 'table',
+            _captcha: 'false',
+            _honey: ''
           })
         });
 
