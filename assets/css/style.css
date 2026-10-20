@@ -1399,6 +1399,238 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 }
 
 /* --------------------------------------------------------------------------
+   STRATEGIC FRAMEWORKS (ABCD & OCEAN MODELS)
+   -------------------------------------------------------------------------- */
+.about-frameworks-block {
+  margin-top: 68px;
+  padding-top: 56px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.frameworks-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 44px auto;
+}
+
+.frameworks-header .section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.frameworks-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.frameworks-sub {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+.frameworks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.framework-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 34px 30px;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.framework-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.framework-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.framework-card:hover::before {
+  opacity: 1;
+}
+
+.framework-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.framework-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold-subtle);
+  color: var(--accent-gold);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+[data-theme="light"] .framework-badge {
+  background: rgba(217, 119, 6, 0.1);
+  border-color: rgba(217, 119, 6, 0.25);
+  color: var(--accent-gold);
+}
+
+.framework-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  transition: transform var(--transition), color var(--transition);
+}
+
+.framework-card:hover .framework-icon-wrap {
+  transform: scale(1.08) rotate(3deg);
+  border-color: var(--border-highlight);
+}
+
+.framework-model-title {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.framework-acronym-sub {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.framework-acronym-sub strong {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.framework-verbatim-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.framework-verbatim-desc strong {
+  color: var(--text-primary);
+}
+
+.framework-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--transition);
+}
+
+[data-theme="light"] .breakdown-row {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.breakdown-row:hover {
+  background: var(--bg-surface-elevated);
+  border-color: var(--border-highlight);
+  transform: translateX(4px);
+}
+
+.letter-pill {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gold-subtle);
+  color: var(--accent-gold);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: transform var(--transition);
+}
+
+.breakdown-row:hover .letter-pill {
+  transform: scale(1.1);
+}
+
+.breakdown-info {
+  flex: 1;
+}
+
+.breakdown-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.breakdown-detail {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+/* --------------------------------------------------------------------------
    TECH STACK (Honest 3-Column Layout)
    -------------------------------------------------------------------------- */
 .stack-columns {
@@ -2228,6 +2460,11 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
     gap: 40px;
   }
 
+  .frameworks-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
   .about-portrait-card {
     margin: 0 auto;
   }
@@ -2406,6 +2643,19 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
   .about-principles-grid {
     grid-template-columns: 1fr;
+  }
+
+  .about-frameworks-block {
+    margin-top: 48px;
+    padding-top: 38px;
+  }
+
+  .framework-card {
+    padding: 24px 18px;
+  }
+
+  .breakdown-row {
+    padding: 8px 10px;
   }
 
   .contact-editorial-card {
