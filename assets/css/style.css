@@ -823,16 +823,17 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 }
 
 .hero-social-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
 
 .social-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 8px 16px;
+  padding: 9px 14px;
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -841,6 +842,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition);
+  white-space: nowrap;
 }
 
 .social-chip:hover {
@@ -2204,7 +2206,9 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   }
 
   .hero-social-row {
-    justify-content: center;
+    max-width: 440px;
+    margin: 0 auto;
+    width: 100%;
   }
 
   .project-showcase, .project-showcase.showcase-reverse {
@@ -2353,10 +2357,6 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   .hero-social-row .social-chip {
     justify-content: center;
     padding: 10px 12px;
-  }
-
-  .hero-social-row .social-chip:last-child {
-    grid-column: span 2;
   }
 
   .hero-stats-card {
