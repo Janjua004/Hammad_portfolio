@@ -229,10 +229,10 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Moments in Motion — Personal Archive',
       url: '#moments',
       captions: [
-        'Moment #01 — Personal Journey & Milestone',
-        'Moment #02 — Personal Journey & Milestone',
-        'Moment #03 — Personal Journey & Milestone',
-        'Moment #04 — Personal Journey & Milestone'
+        'Moment #01 — Openness (Intellectual Curiosity & Innovation)',
+        'Moment #02 — Conscientiousness (Disciplined Craftsmanship & Detail)',
+        'Moment #03 — Extraversion (Proactive Collaboration & Presence)',
+        'Moment #04 — Agreeableness (Deep User Empathy & Harmony)'
       ],
       images: [
         'assets/images/moments/moment-1.webp',
@@ -366,75 +366,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Framework Big Image Model Interactivity (Ocean & ABCD Models)
-  const chips = document.querySelectorAll('.big-img-selector-bar .chip');
-  chips.forEach(chip => {
-    chip.addEventListener('click', (e) => {
+  // The OCEAN Model Living Moments Lightbox Trigger
+  document.querySelectorAll('.ocean-img-frame, .ocean-img-zoom, .open-moment-modal-btn').forEach(elem => {
+    const trigger = (e) => {
       e.stopPropagation();
-      const target = chip.getAttribute('data-target');
-      const webp = chip.getAttribute('data-webp');
-      const jpg = chip.getAttribute('data-jpg');
-      const badge = chip.getAttribute('data-badge');
-      const idx = parseInt(chip.getAttribute('data-idx') || '0', 10);
-
-      // Parent chips row
-      const parentRow = chip.closest('.selector-chips');
-      if (parentRow) {
-        parentRow.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      }
-      chip.classList.add('active');
-
-      if (target === 'ocean') {
-        const source = document.getElementById('oceanBigSource');
-        const img = document.getElementById('oceanBigImg');
-        const badgeEl = document.getElementById('oceanBadge');
-        const zoomBtn = document.getElementById('oceanZoomBtn');
-
-        if (img) {
-          img.style.opacity = '0';
-          setTimeout(() => {
-            if (source) source.srcset = webp;
-            img.src = jpg;
-            img.style.opacity = '1';
-          }, 120);
-        }
-        if (badgeEl) badgeEl.textContent = badge;
-        if (zoomBtn) zoomBtn.setAttribute('data-moment-index', idx);
-      } else if (target === 'abcd') {
-        const source = document.getElementById('abcdBigSource');
-        const img = document.getElementById('abcdBigImg');
-        const badgeEl = document.getElementById('abcdBadge');
-        const zoomBtn = document.getElementById('abcdZoomBtn');
-
-        if (img) {
-          img.style.opacity = '0';
-          setTimeout(() => {
-            if (source) source.srcset = webp;
-            img.src = jpg;
-            img.style.opacity = '1';
-          }, 120);
-        }
-        if (badgeEl) badgeEl.textContent = badge;
-        if (zoomBtn) zoomBtn.setAttribute('data-moment-index', idx);
-      }
-    });
-  });
-
-  // Zoom button & image clicks
-  document.querySelectorAll('.big-img-zoom-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const idx = parseInt(btn.getAttribute('data-moment-index') || '0', 10);
+      const idx = parseInt(elem.getAttribute('data-moment-index') || '0', 10);
       openGallery('moments', idx);
-    });
-  });
-
-  document.querySelectorAll('.big-img-wrap').forEach(wrap => {
-    wrap.addEventListener('click', () => {
-      const btn = wrap.querySelector('.big-img-zoom-btn');
-      if (btn) {
-        const idx = parseInt(btn.getAttribute('data-moment-index') || '0', 10);
-        openGallery('moments', idx);
+    };
+    elem.addEventListener('click', trigger);
+    elem.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        trigger(e);
       }
     });
   });

@@ -1634,54 +1634,54 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
 
 /* --------------------------------------------------------------------------
-   STRATEGIC FRAMEWORKS: BIG IMAGE + THE OCEAN MODEL & THE ABCD MODEL
+   THE OCEAN MODEL: TRAIT-BY-TRAIT WITH NATURAL ASPECT RATIO MOMENTS
    -------------------------------------------------------------------------- */
-.frameworks-showcase-stack {
+.ocean-traits-stack {
   display: flex;
   flex-direction: column;
-  gap: 48px;
-  margin-top: 32px;
+  gap: 56px;
+  margin-top: 36px;
 }
 
-.framework-showcase-row {
+.ocean-trait-row {
   display: grid;
-  grid-template-columns: 460px minmax(0, 1fr);
-  gap: 36px;
-  align-items: stretch;
+  grid-template-columns: 1fr 1fr;
+  gap: 46px;
+  align-items: center;
 }
 
-.framework-visual-col {
+.ocean-trait-row.reverse-row {
+  direction: rtl;
+}
+
+.ocean-trait-row.reverse-row > * {
+  direction: ltr;
+}
+
+/* Image Visual Box */
+.ocean-visual-box {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
-.framework-content-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.framework-content-col .framework-card {
-  height: 100%;
-}
-
-/* Big Image Card */
-.framework-big-image-card {
+.ocean-img-frame {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  position: relative;
-  overflow: hidden;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-card);
   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+  overflow: hidden;
+  width: 100%;
 }
 
-.framework-big-image-card::before {
+.ocean-img-frame::before {
   content: '';
   position: absolute;
   top: 0;
@@ -1693,41 +1693,59 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   transition: opacity var(--transition);
 }
 
-.framework-big-image-card:hover {
+.ocean-img-frame:hover {
   transform: translateY(-4px);
   border-color: var(--border-strong);
-  box-shadow: 0 18px 46px -12px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.85);
 }
 
-.framework-big-image-card:hover::before {
+.ocean-img-frame:hover::before {
   opacity: 1;
 }
 
-.big-img-wrap {
+.ocean-img-inner {
   position: relative;
-  width: 100%;
-  flex: 1;
-  min-height: 440px;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #080a0e;
   border: 1px solid var(--border-subtle);
+  width: 100%;
 }
 
-.big-moment-img {
+/* Precise Natural Aspect Ratios (Preserving Landscape & Portrait exactly) */
+.ocean-img-frame.is-landscape .ocean-img-inner {
+  aspect-ratio: 4 / 3;
+  max-height: 420px;
+}
+
+.ocean-img-frame.is-tall-portrait .ocean-img-inner {
+  aspect-ratio: 9 / 14;
+  max-height: 520px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.ocean-img-frame.is-portrait .ocean-img-inner {
+  aspect-ratio: 3 / 4;
+  max-height: 480px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.ocean-moment-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 25%;
   display: block;
-  transition: transform 0.5s var(--ease-smooth), opacity 0.25s ease;
+  transition: transform 0.5s var(--ease-smooth);
 }
 
-.big-img-wrap:hover .big-moment-img {
+.ocean-img-frame:hover .ocean-moment-img {
   transform: scale(1.04);
 }
 
-.big-img-badge {
+.ocean-img-badge {
   position: absolute;
   top: 14px;
   left: 14px;
@@ -1744,10 +1762,9 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   border-radius: var(--radius-pill);
   z-index: 2;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-  transition: opacity 0.2s ease;
 }
 
-.big-img-zoom-btn {
+.ocean-img-zoom {
   position: absolute;
   bottom: 14px;
   right: 14px;
@@ -1769,67 +1786,278 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   z-index: 2;
 }
 
-.big-img-zoom-btn:hover {
+.ocean-img-zoom:hover {
   background: var(--accent-gold);
   color: #08090c;
   border-color: var(--accent-gold);
   transform: translateY(-2px);
 }
 
-.big-img-selector-bar {
+/* Upcoming Slot Visual */
+.ocean-upcoming-inner {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.015);
+  padding: 30px;
+}
+
+[data-theme="light"] .ocean-upcoming-inner {
+  background: rgba(0, 0, 0, 0.015);
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+.ocean-upcoming-inner i {
+  font-size: 2.5rem;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.ocean-upcoming-inner h4 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.ocean-upcoming-inner p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  max-width: 240px;
+}
+
+/* Data Side Card */
+.ocean-data-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 34px 30px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  height: 100%;
+  justify-content: center;
+}
+
+.ocean-data-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.7);
+}
+
+.ocean-trait-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.ocean-letter-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--accent-gold-subtle);
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+}
+
+.ocean-trait-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ocean-trait-title {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.ocean-trait-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.ocean-trait-core {
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ocean-trait-detail {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.ocean-trait-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 14px;
-  padding-top: 12px;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
   border-top: 1px solid var(--border-subtle);
   flex-wrap: wrap;
 }
 
-.selector-label {
+.ocean-trait-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ocean-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+/* Upcoming slots block */
+.ocean-remaining-block {
+  margin-top: 24px;
+  padding: 26px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+[data-theme="light"] .ocean-remaining-block {
+  background: rgba(0, 0, 0, 0.015);
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+.remaining-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.remaining-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.remaining-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.remaining-title-wrap h4 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.remaining-note {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-muted);
 }
 
-.selector-chips {
+.remaining-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.remaining-mini-slot {
   display: flex;
-  gap: 8px;
-}
-
-.selector-chips .chip {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 10px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-subtle);
   background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: var(--transition);
+  text-align: center;
+  transition: border-color var(--transition);
 }
 
-.selector-chips .chip:hover {
+.remaining-mini-slot:hover {
   border-color: var(--border-strong);
-  color: var(--text-primary);
 }
 
-.selector-chips .chip.active {
-  background: var(--accent-gold-subtle);
-  border-color: var(--accent-gold);
+.r-slot-num {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
   color: var(--accent-gold);
 }
 
-@media (max-width: 1024px) {
-  .framework-showcase-row {
+.remaining-mini-slot i {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.r-slot-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 960px) {
+  .ocean-trait-row {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .big-img-wrap {
-    min-height: 400px;
-    aspect-ratio: 16 / 11;
+  .ocean-trait-row.reverse-row {
+    direction: ltr;
+  }
+  .ocean-img-frame.is-landscape .ocean-img-inner {
+    aspect-ratio: 16 / 10;
+  }
+  .ocean-img-frame.is-tall-portrait .ocean-img-inner,
+  .ocean-img-frame.is-portrait .ocean-img-inner {
+    max-width: 100%;
+    aspect-ratio: 3 / 4;
+  }
+  .remaining-slots-grid {
+    grid-template-columns: 1fr;
   }
 }
 
