@@ -630,252 +630,172 @@
 
         </div>
 
-        <!-- STRATEGIC FRAMEWORK & MOMENTS SPLIT -->
+        <!-- STRATEGIC FRAMEWORKS WITH FEATURED MOMENT IMAGES -->
         <div class="about-frameworks-block reveal-on-scroll" id="frameworks">
           <div class="frameworks-header">
-            <div class="section-badge"><i class="fa-solid fa-brain"></i> Persona & Authentic Milestones</div>
-            <h3 class="frameworks-title">The OCEAN Model & Personal Moments</h3>
+            <div class="section-badge"><i class="fa-solid fa-brain"></i> Strategic Frameworks & Moments</div>
+            <h3 class="frameworks-title">Cognitive Models & Personal Journey</h3>
             <p class="frameworks-sub">
-              Connecting psychological integrity and engineering discipline with genuine life milestones, university chapters, and memories outside the IDE.
+              Engineering solutions deliver maximum impact when coupled with clear psychological understanding, persuasive communication, and authentic personal character.
             </p>
           </div>
 
-          <div class="about-framework-split">
+          <div class="frameworks-showcase-stack">
 
-            <!-- LEFT COLUMN: THE 1 OCEAN MODEL (STICKY PINNED) -->
-            <div class="framework-sticky-col">
-              <div class="framework-card framework-card-sticky">
-                <div class="framework-card-top">
-                  <span class="framework-badge"><i class="fa-solid fa-fingerprint"></i> Personality & Identity</span>
-                  <div class="framework-icon-wrap" aria-hidden="true">
-                    <i class="fa-solid fa-brain"></i>
+            <!-- ROW 1: BARI IMAGE + 1 OCEAN MODEL -->
+            <div class="framework-showcase-row" id="ocean-framework">
+              <!-- Big Image (Left) -->
+              <div class="framework-visual-col">
+                <div class="framework-big-image-card">
+                  <div class="big-img-wrap">
+                    <picture id="oceanBigPic">
+                      <source id="oceanBigSource" srcset="assets/images/moments/moment-1.webp" type="image/webp">
+                      <img src="assets/images/moments/moment-1.jpg" alt="Muhammad Hammad — Personal Identity Moment" id="oceanBigImg" class="big-moment-img" loading="lazy" />
+                    </picture>
+                    <span class="big-img-badge" id="oceanBadge">#01 &bull; Personal Identity</span>
+                    <button class="big-img-zoom-btn" id="oceanZoomBtn" data-moment-index="0" aria-label="Zoom Moment Image">
+                      <i class="fa-solid fa-expand"></i> <span>Zoom</span>
+                    </button>
+                  </div>
+                  <div class="big-img-selector-bar">
+                    <span class="selector-label">Moments:</span>
+                    <div class="selector-chips">
+                      <button class="chip active" data-target="ocean" data-webp="assets/images/moments/moment-1.webp" data-jpg="assets/images/moments/moment-1.jpg" data-badge="#01 &bull; Personal Identity" data-idx="0">Moment 01</button>
+                      <button class="chip" data-target="ocean" data-webp="assets/images/moments/moment-3.webp" data-jpg="assets/images/moments/moment-3.jpg" data-badge="#03 &bull; Perspective" data-idx="2">Moment 03</button>
+                    </div>
                   </div>
                 </div>
-                <h4 class="framework-model-title">The OCEAN Model</h4>
-                <div class="framework-acronym-sub">
-                  <strong>O</strong>penness &bull; <strong>C</strong>onscientiousness &bull; <strong>E</strong>xtraversion &bull; <strong>A</strong>greeableness &bull; <strong>N</strong>euroticism
-                </div>
-                <p class="framework-verbatim-desc">
-                  <strong>The OCEAN Model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism)</strong> &mdash; The Big Five personality traits used to understand and authentically communicate who you are.
-                </p>
-                <div class="framework-breakdown">
-                  <div class="breakdown-row">
-                    <span class="letter-pill">O</span>
-                    <div class="breakdown-info">
-                      <div class="breakdown-label">Openness</div>
-                      <p class="breakdown-detail">Intellectual curiosity, rapid adoption of emerging technologies, and creative systems thinking.</p>
+              </div>
+
+              <!-- 1 OCEAN Model Card (Right) -->
+              <div class="framework-content-col">
+                <div class="framework-card">
+                  <div class="framework-card-top">
+                    <span class="framework-badge"><i class="fa-solid fa-fingerprint"></i> Personality & Identity</span>
+                    <div class="framework-icon-wrap" aria-hidden="true">
+                      <i class="fa-solid fa-brain"></i>
                     </div>
                   </div>
-                  <div class="breakdown-row">
-                    <span class="letter-pill">C</span>
-                    <div class="breakdown-info">
-                      <div class="breakdown-label">Conscientiousness</div>
-                      <p class="breakdown-detail">Disciplined craftsmanship, robust database integrity, strict attention to detail, and meeting commitments.</p>
-                    </div>
+                  <h4 class="framework-model-title">The OCEAN Model</h4>
+                  <div class="framework-acronym-sub">
+                    <strong>O</strong>penness &bull; <strong>C</strong>onscientiousness &bull; <strong>E</strong>xtraversion &bull; <strong>A</strong>greeableness &bull; <strong>N</strong>euroticism
                   </div>
-                  <div class="breakdown-row">
-                    <span class="letter-pill">E</span>
-                    <div class="breakdown-info">
-                      <div class="breakdown-label">Extraversion</div>
-                      <p class="breakdown-detail">Proactive collaboration, transparent communication, and enthusiastic team alignment.</p>
+                  <p class="framework-verbatim-desc">
+                    <strong>The OCEAN Model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism)</strong> &mdash; The Big Five personality traits used to understand and authentically communicate who you are.
+                  </p>
+                  <div class="framework-breakdown">
+                    <div class="breakdown-row">
+                      <span class="letter-pill">O</span>
+                      <div class="breakdown-info">
+                        <div class="breakdown-label">Openness</div>
+                        <p class="breakdown-detail">Intellectual curiosity, rapid adoption of emerging technologies, and creative systems thinking.</p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="breakdown-row">
-                    <span class="letter-pill">A</span>
-                    <div class="breakdown-info">
-                      <div class="breakdown-label">Agreeableness</div>
-                      <p class="breakdown-detail">Deep user empathy, constructive feedback mindset, and supportive, harmonious teamwork.</p>
+                    <div class="breakdown-row">
+                      <span class="letter-pill">C</span>
+                      <div class="breakdown-info">
+                        <div class="breakdown-label">Conscientiousness</div>
+                        <p class="breakdown-detail">Disciplined craftsmanship, robust database integrity, strict attention to detail, and meeting commitments.</p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="breakdown-row">
-                    <span class="letter-pill">N</span>
-                    <div class="breakdown-info">
-                      <div class="breakdown-label">Neuroticism (Stability)</div>
-                      <p class="breakdown-detail">High emotional composure under tight deadlines, calm incident debugging, and resilient problem solving.</p>
+                    <div class="breakdown-row">
+                      <span class="letter-pill">E</span>
+                      <div class="breakdown-info">
+                        <div class="breakdown-label">Extraversion</div>
+                        <p class="breakdown-detail">Proactive collaboration, transparent communication, and enthusiastic team alignment.</p>
+                      </div>
+                    </div>
+                    <div class="breakdown-row">
+                      <span class="letter-pill">A</span>
+                      <div class="breakdown-info">
+                        <div class="breakdown-label">Agreeableness</div>
+                        <p class="breakdown-detail">Deep user empathy, constructive feedback mindset, and supportive, harmonious teamwork.</p>
+                      </div>
+                    </div>
+                    <div class="breakdown-row">
+                      <span class="letter-pill">N</span>
+                      <div class="breakdown-info">
+                        <div class="breakdown-label">Neuroticism (Stability)</div>
+                        <p class="breakdown-detail">High emotional composure under tight deadlines, calm incident debugging, and resilient problem solving.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- RIGHT COLUMN: MOMENTS STREAM (IMAGE UNDER IMAGE + DATA) -->
-            <div class="moments-stream" id="moments">
-              
-              <div class="moments-stream-header">
-                <div class="stream-title-wrap">
-                  <span class="moment-stream-badge"><i class="fa-solid fa-camera-retro"></i> Life & Milestones</span>
-                  <h3 class="stream-title">Moments in Motion</h3>
+            <!-- ROW 2: ALAG BARI IMAGE + EK OR MODEL (THE ABCD MODEL) -->
+            <div class="framework-showcase-row" id="abcd-framework">
+              <!-- Alag Big Image (Left) -->
+              <div class="framework-visual-col">
+                <div class="framework-big-image-card">
+                  <div class="big-img-wrap">
+                    <picture id="abcdBigPic">
+                      <source id="abcdBigSource" srcset="assets/images/moments/moment-2.webp" type="image/webp">
+                      <img src="assets/images/moments/moment-2.jpg" alt="Muhammad Hammad — Communication & Craft Moment" id="abcdBigImg" class="big-moment-img" loading="lazy" />
+                    </picture>
+                    <span class="big-img-badge" id="abcdBadge">#02 &bull; Communication & Craft</span>
+                    <button class="big-img-zoom-btn" id="abcdZoomBtn" data-moment-index="1" aria-label="Zoom Moment Image">
+                      <i class="fa-solid fa-expand"></i> <span>Zoom</span>
+                    </button>
+                  </div>
+                  <div class="big-img-selector-bar">
+                    <span class="selector-label">Moments:</span>
+                    <div class="selector-chips">
+                      <button class="chip active" data-target="abcd" data-webp="assets/images/moments/moment-2.webp" data-jpg="assets/images/moments/moment-2.jpg" data-badge="#02 &bull; Communication & Craft" data-idx="1">Moment 02</button>
+                      <button class="chip" data-target="abcd" data-webp="assets/images/moments/moment-4.webp" data-jpg="assets/images/moments/moment-4.jpg" data-badge="#04 &bull; Growth & Direction" data-idx="3">Moment 04</button>
+                    </div>
+                  </div>
                 </div>
-                <span class="stream-counter-pill"><strong>4 / 8</strong> Published</span>
               </div>
 
-              <div class="moments-list">
-
-                <!-- MOMENT 01 -->
-                <article class="moment-stream-card" id="moment-1">
-                  <div class="moment-card-visual" role="button" tabindex="0" data-moment-index="0" aria-label="View Moment 01 in Fullscreen Lightbox">
-                    <picture>
-                      <source srcset="assets/images/moments/moment-1.webp" type="image/webp">
-                      <img src="assets/images/moments/moment-1.jpg" alt="Moment 01 — Muhammad Hammad" loading="lazy" />
-                    </picture>
-                    <span class="moment-tag">#01</span>
-                    <div class="moment-zoom-badge"><i class="fa-solid fa-expand"></i></div>
-                  </div>
-                  <div class="moment-card-data">
-                    <div class="moment-meta-top">
-                      <span class="moment-cat-badge">Life Milestone</span>
-                      <span class="moment-num-tag">Moment #01</span>
+              <!-- Ek Or Model Card (The ABCD Model - Right) -->
+              <div class="framework-content-col">
+                <div class="framework-card">
+                  <div class="framework-card-top">
+                    <span class="framework-badge"><i class="fa-solid fa-pen-nib"></i> Copywriting Framework</span>
+                    <div class="framework-icon-wrap" aria-hidden="true">
+                      <i class="fa-solid fa-bullhorn"></i>
                     </div>
-                    <h4 class="moment-card-title">Moment #01 — Personal Journey</h4>
-                    <div class="moment-card-sub"><i class="fa-regular fa-calendar-check"></i> University Chapter &bull; Milestone Moment</div>
-                    <p class="moment-card-desc">
-                      A defining moment capturing key memories, personal growth, and authentic experiences outside the code editor. Specific story and details will be updated here.
-                    </p>
-                    <div class="moment-card-footer">
-                      <div class="moment-tags">
-                        <span class="m-tag">Milestone</span>
-                        <span class="m-tag">Personal Growth</span>
-                        <span class="m-tag">Journey</span>
+                  </div>
+                  <h4 class="framework-model-title">The ABCD Model</h4>
+                  <div class="framework-acronym-sub">
+                    <strong>A</strong>ttention &bull; <strong>B</strong>enefit &bull; <strong>C</strong>redibility &bull; <strong>D</strong>irection
+                  </div>
+                  <p class="framework-verbatim-desc">
+                    <strong>The ABCD Model (Attention, Benefit, Credibility, Direction)</strong> &mdash; A copywriting framework for creating compelling digital content and persuasive user journeys.
+                  </p>
+                  <div class="framework-breakdown">
+                    <div class="breakdown-row">
+                      <span class="letter-pill">A</span>
+                      <div class="breakdown-info">
+                        <div class="breakdown-label">Attention</div>
+                        <p class="breakdown-detail">Hooking the reader immediately with high-impact headlines, curiosity, and unmistakable relevance.</p>
                       </div>
-                      <button class="btn btn-xs btn-outline open-moment-modal-btn" data-moment-index="0" type="button">
-                        <i class="fa-solid fa-expand"></i> Zoom
-                      </button>
                     </div>
-                  </div>
-                </article>
-
-                <!-- MOMENT 02 -->
-                <article class="moment-stream-card" id="moment-2">
-                  <div class="moment-card-visual" role="button" tabindex="0" data-moment-index="1" aria-label="View Moment 02 in Fullscreen Lightbox">
-                    <picture>
-                      <source srcset="assets/images/moments/moment-2.webp" type="image/webp">
-                      <img src="assets/images/moments/moment-2.jpg" alt="Moment 02 — Muhammad Hammad" loading="lazy" />
-                    </picture>
-                    <span class="moment-tag">#02</span>
-                    <div class="moment-zoom-badge"><i class="fa-solid fa-expand"></i></div>
-                  </div>
-                  <div class="moment-card-data">
-                    <div class="moment-meta-top">
-                      <span class="moment-cat-badge">Campus & Academic</span>
-                      <span class="moment-num-tag">Moment #02</span>
-                    </div>
-                    <h4 class="moment-card-title">Moment #02 — University Life</h4>
-                    <div class="moment-card-sub"><i class="fa-regular fa-calendar-check"></i> The Superior University &bull; Academic Chapter</div>
-                    <p class="moment-card-desc">
-                      Memories from campus life and student milestones at The Superior University, Lahore. Specific story and details will be updated here.
-                    </p>
-                    <div class="moment-card-footer">
-                      <div class="moment-tags">
-                        <span class="m-tag">Campus</span>
-                        <span class="m-tag">Superior University</span>
-                        <span class="m-tag">Academics</span>
+                    <div class="breakdown-row">
+                      <span class="letter-pill">B</span>
+                      <div class="breakdown-info">
+                        <div class="breakdown-label">Benefit</div>
+                        <p class="breakdown-detail">Highlighting clear user transformations, tangible value, and practical problem-solving outcomes.</p>
                       </div>
-                      <button class="btn btn-xs btn-outline open-moment-modal-btn" data-moment-index="1" type="button">
-                        <i class="fa-solid fa-expand"></i> Zoom
-                      </button>
                     </div>
-                  </div>
-                </article>
-
-                <!-- MOMENT 03 -->
-                <article class="moment-stream-card" id="moment-3">
-                  <div class="moment-card-visual" role="button" tabindex="0" data-moment-index="2" aria-label="View Moment 03 in Fullscreen Lightbox">
-                    <picture>
-                      <source srcset="assets/images/moments/moment-3.webp" type="image/webp">
-                      <img src="assets/images/moments/moment-3.jpg" alt="Moment 03 — Muhammad Hammad" loading="lazy" />
-                    </picture>
-                    <span class="moment-tag">#03</span>
-                    <div class="moment-zoom-badge"><i class="fa-solid fa-expand"></i></div>
-                  </div>
-                  <div class="moment-card-data">
-                    <div class="moment-meta-top">
-                      <span class="moment-cat-badge">Community & Connections</span>
-                      <span class="moment-num-tag">Moment #03</span>
-                    </div>
-                    <h4 class="moment-card-title">Moment #03 — Real-World Experience</h4>
-                    <div class="moment-card-sub"><i class="fa-regular fa-calendar-check"></i> Life Chapters &bull; Personal Memory</div>
-                    <p class="moment-card-desc">
-                      Meaningful connections and memorable experiences that foster character, teamwork, and authentic presence outside the IDE.
-                    </p>
-                    <div class="moment-card-footer">
-                      <div class="moment-tags">
-                        <span class="m-tag">Experience</span>
-                        <span class="m-tag">Community</span>
-                        <span class="m-tag">Perspective</span>
+                    <div class="breakdown-row">
+                      <span class="letter-pill">C</span>
+                      <div class="breakdown-info">
+                        <div class="breakdown-label">Credibility</div>
+                        <p class="breakdown-detail">Establishing undeniable trust through verified credentials, production code, and demonstrable proof.</p>
                       </div>
-                      <button class="btn btn-xs btn-outline open-moment-modal-btn" data-moment-index="2" type="button">
-                        <i class="fa-solid fa-expand"></i> Zoom
-                      </button>
                     </div>
-                  </div>
-                </article>
-
-                <!-- MOMENT 04 -->
-                <article class="moment-stream-card" id="moment-4">
-                  <div class="moment-card-visual" role="button" tabindex="0" data-moment-index="3" aria-label="View Moment 04 in Fullscreen Lightbox">
-                    <picture>
-                      <source srcset="assets/images/moments/moment-4.webp" type="image/webp">
-                      <img src="assets/images/moments/moment-4.jpg" alt="Moment 04 — Muhammad Hammad" loading="lazy" />
-                    </picture>
-                    <span class="moment-tag">#04</span>
-                    <div class="moment-zoom-badge"><i class="fa-solid fa-expand"></i></div>
-                  </div>
-                  <div class="moment-card-data">
-                    <div class="moment-meta-top">
-                      <span class="moment-cat-badge">Defining Milestone</span>
-                      <span class="moment-num-tag">Moment #04</span>
-                    </div>
-                    <h4 class="moment-card-title">Moment #04 — Character & Craft</h4>
-                    <div class="moment-card-sub"><i class="fa-regular fa-calendar-check"></i> Milestone Story &bull; Beyond Code</div>
-                    <p class="moment-card-desc">
-                      Cherished memories and milestone achievements that remind me of where I started and where I am headed. Specific story and details will be updated here.
-                    </p>
-                    <div class="moment-card-footer">
-                      <div class="moment-tags">
-                        <span class="m-tag">Milestones</span>
-                        <span class="m-tag">Memories</span>
-                        <span class="m-tag">Inspiration</span>
+                    <div class="breakdown-row">
+                      <span class="letter-pill">D</span>
+                      <div class="breakdown-info">
+                        <div class="breakdown-label">Direction</div>
+                        <p class="breakdown-detail">Providing clear, frictionless calls-to-action that guide users seamlessly to the next concrete step.</p>
                       </div>
-                      <button class="btn btn-xs btn-outline open-moment-modal-btn" data-moment-index="3" type="button">
-                        <i class="fa-solid fa-expand"></i> Zoom
-                      </button>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- UPCOMING SLOTS SUMMARY (SLOTS 05 TO 08) -->
-                <div class="moments-upcoming-block">
-                  <div class="upcoming-header">
-                    <div class="upcoming-title-wrap">
-                      <span class="upcoming-badge"><i class="fa-regular fa-clock"></i> Upcoming Moments</span>
-                      <h4>4 Slots Reserved (Moments #05 to #08)</h4>
-                    </div>
-                    <span class="upcoming-note">Awaiting next 4 photos</span>
-                  </div>
-                  <div class="upcoming-slots-grid">
-                    <div class="upcoming-mini-slot">
-                      <span class="u-slot-num">#05</span>
-                      <i class="fa-regular fa-image"></i>
-                      <span class="u-slot-label">Slot 05</span>
-                    </div>
-                    <div class="upcoming-mini-slot">
-                      <span class="u-slot-num">#06</span>
-                      <i class="fa-regular fa-image"></i>
-                      <span class="u-slot-label">Slot 06</span>
-                    </div>
-                    <div class="upcoming-mini-slot">
-                      <span class="u-slot-num">#07</span>
-                      <i class="fa-regular fa-image"></i>
-                      <span class="u-slot-label">Slot 07</span>
-                    </div>
-                    <div class="upcoming-mini-slot">
-                      <span class="u-slot-num">#08</span>
-                      <i class="fa-regular fa-image"></i>
-                      <span class="u-slot-label">Slot 08</span>
                     </div>
                   </div>
                 </div>
-
               </div>
             </div>
 
