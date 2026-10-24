@@ -367,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // The OCEAN Model Living Moments Lightbox Trigger
-  document.querySelectorAll('.ocean-img-frame, .ocean-img-zoom, .open-moment-modal-btn').forEach(elem => {
+  document.querySelectorAll('.ocean-img-direct, .ocean-img-zoom, .open-moment-modal-btn').forEach(elem => {
     const trigger = (e) => {
       e.stopPropagation();
       const idx = parseInt(elem.getAttribute('data-moment-index') || '0', 10);

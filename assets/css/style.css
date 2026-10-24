@@ -1634,19 +1634,19 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
 
 /* --------------------------------------------------------------------------
-   THE OCEAN MODEL: TRAIT-BY-TRAIT WITH NATURAL ASPECT RATIO MOMENTS
+   THE OCEAN MODEL: BORDERLESS & FULL-CORNER LIVING MOMENTS SHOWCASE
    -------------------------------------------------------------------------- */
 .ocean-traits-stack {
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: 64px;
   margin-top: 36px;
 }
 
 .ocean-trait-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 46px;
+  gap: 52px;
   align-items: center;
 }
 
@@ -1666,69 +1666,44 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   width: 100%;
 }
 
-.ocean-img-frame {
+/* Full-Bleed Corner-to-Corner Image (Zero Outer Borders/Padding) */
+.ocean-img-direct {
   position: relative;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  width: 100%;
   border-radius: var(--radius-lg);
-  padding: 14px;
-  box-shadow: var(--shadow-card);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-  cursor: pointer;
   overflow: hidden;
-  width: 100%;
-}
-
-.ocean-img-frame::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-
-.ocean-img-frame:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-strong);
-  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.85);
-}
-
-.ocean-img-frame:hover::before {
-  opacity: 1;
-}
-
-.ocean-img-inner {
-  position: relative;
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  border: none;
   background: #080a0e;
-  border: 1px solid var(--border-subtle);
+  box-shadow: 0 16px 42px -10px rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.ocean-img-direct:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.9), 0 0 25px rgba(245, 158, 11, 0.15);
+}
+
+/* Natural aspect ratios expanded to the very corners */
+.ocean-img-direct.is-landscape {
+  aspect-ratio: 16 / 11;
+  max-height: 440px;
   width: 100%;
 }
 
-/* Precise Natural Aspect Ratios (Preserving Landscape & Portrait exactly) */
-.ocean-img-frame.is-landscape .ocean-img-inner {
-  aspect-ratio: 4 / 3;
-  max-height: 420px;
-}
-
-.ocean-img-frame.is-tall-portrait .ocean-img-inner {
-  aspect-ratio: 9 / 14;
+.ocean-img-direct.is-tall-portrait {
+  aspect-ratio: 9 / 13;
   max-height: 520px;
-  max-width: 380px;
+  max-width: 420px;
+  width: 100%;
   margin: 0 auto;
 }
 
-.ocean-img-frame.is-portrait .ocean-img-inner {
+.ocean-img-direct.is-portrait {
   aspect-ratio: 3 / 4;
   max-height: 480px;
-  max-width: 420px;
+  max-width: 440px;
+  width: 100%;
   margin: 0 auto;
 }
 
@@ -1738,10 +1713,11 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   object-fit: cover;
   object-position: center 25%;
   display: block;
+  border-radius: inherit;
   transition: transform 0.5s var(--ease-smooth);
 }
 
-.ocean-img-frame:hover .ocean-moment-img {
+.ocean-img-direct:hover .ocean-moment-img {
   transform: scale(1.04);
 }
 
@@ -1793,24 +1769,28 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   transform: translateY(-2px);
 }
 
-/* Upcoming Slot Visual */
+/* Upcoming Slot Direct */
+.ocean-upcoming-direct {
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px dashed var(--border-strong) !important;
+}
+
+[data-theme="light"] .ocean-upcoming-direct {
+  background: rgba(0, 0, 0, 0.015);
+  border-color: rgba(0, 0, 0, 0.16) !important;
+}
+
 .ocean-upcoming-inner {
-  aspect-ratio: 4 / 3;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
   text-align: center;
-  border: 2px dashed var(--border-strong);
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.015);
   padding: 30px;
-}
-
-[data-theme="light"] .ocean-upcoming-inner {
-  background: rgba(0, 0, 0, 0.015);
-  border-color: rgba(0, 0, 0, 0.16);
 }
 
 .ocean-upcoming-inner i {
@@ -1831,51 +1811,39 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   max-width: 240px;
 }
 
-/* Data Side Card */
+/* Data Side Card — Clean, Borderless & Airy */
 .ocean-data-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 34px 30px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow: hidden;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-card);
-  transition: border-color var(--transition), box-shadow var(--transition);
-  height: 100%;
-  justify-content: center;
-}
-
-.ocean-data-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.7);
 }
 
 .ocean-trait-header {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .ocean-letter-badge {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: var(--radius-md);
   background: var(--accent-gold-subtle);
   border: 1px solid var(--accent-gold);
   color: var(--accent-gold);
   font-family: var(--font-heading);
-  font-size: 1.55rem;
+  font-size: 1.6rem;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.22);
 }
 
 .ocean-trait-meta {
@@ -1886,7 +1854,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
 .ocean-trait-title {
   font-family: var(--font-heading);
-  font-size: 1.55rem;
+  font-size: 1.65rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-primary);
@@ -1895,24 +1863,24 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
 .ocean-trait-sub {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
 }
 
 .ocean-trait-core {
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   color: var(--text-primary);
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.62;
   margin-bottom: 14px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .ocean-trait-detail {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
-  line-height: 1.65;
+  line-height: 1.68;
   margin-bottom: 20px;
 }
 
@@ -1935,8 +1903,8 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
 .ocean-tag {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  padding: 3px 10px;
+  font-size: 0.72rem;
+  padding: 4px 12px;
   border-radius: var(--radius-pill);
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);
@@ -2041,18 +2009,21 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 }
 
 @media (max-width: 960px) {
+  .ocean-traits-stack {
+    gap: 48px;
+  }
   .ocean-trait-row {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
   .ocean-trait-row.reverse-row {
     direction: ltr;
   }
-  .ocean-img-frame.is-landscape .ocean-img-inner {
+  .ocean-img-direct.is-landscape {
     aspect-ratio: 16 / 10;
   }
-  .ocean-img-frame.is-tall-portrait .ocean-img-inner,
-  .ocean-img-frame.is-portrait .ocean-img-inner {
+  .ocean-img-direct.is-tall-portrait,
+  .ocean-img-direct.is-portrait {
     max-width: 100%;
     aspect-ratio: 3 / 4;
   }
