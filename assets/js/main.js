@@ -224,6 +224,22 @@ document.addEventListener('DOMContentLoaded', () => {
         'assets/images/projects/rayyan-foundation/6.webp',
         'assets/images/projects/rayyan-foundation/7.webp'
       ]
+    },
+    moments: {
+      title: 'Moments in Motion — Personal Archive',
+      url: '#moments',
+      captions: [
+        'Moment #01 — Personal Journey & Milestone',
+        'Moment #02 — Personal Journey & Milestone',
+        'Moment #03 — Personal Journey & Milestone',
+        'Moment #04 — Personal Journey & Milestone'
+      ],
+      images: [
+        'assets/images/moments/moment-1.webp',
+        'assets/images/moments/moment-2.webp',
+        'assets/images/moments/moment-3.webp',
+        'assets/images/moments/moment-4.webp'
+      ]
     }
   };
 
@@ -279,7 +295,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!p) return;
 
     const list = p.images;
-    modalCounter.textContent = `${activeIndex + 1} of ${list.length}`;
+    const isMoments = activeProject === 'moments';
+    modalCounter.textContent = `${isMoments ? 'Moment ' : 'Image '}${activeIndex + 1} of ${list.length}`;
+
+    if (isMoments && p.captions && p.captions[activeIndex]) {
+      modalProjectTitle.textContent = p.captions[activeIndex];
+    } else {
+      modalProjectTitle.textContent = p.title;
+    }
+
+    if (p.url && !p.url.startsWith('#')) {
+      modalLiveLink.style.display = 'inline-flex';
+      modalLiveLink.href = p.url;
+    } else {
+      modalLiveLink.style.display = 'none';
+    }
 
     galleryMainImg.style.opacity = '0';
     setTimeout(() => {
@@ -333,6 +363,28 @@ document.addEventListener('DOMContentLoaded', () => {
       e.stopPropagation();
       const key = btn.getAttribute('data-project');
       openGallery(key);
+    });
+  });
+
+  document.querySelectorAll('.open-moments-gallery-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = parseInt(btn.getAttribute('data-moment-index') || '0', 10);
+      openGallery('moments', idx);
+    });
+  });
+
+  document.querySelectorAll('.moment-item[data-moment-index]').forEach(item => {
+    const trigger = () => {
+      const idx = parseInt(item.getAttribute('data-moment-index') || '0', 10);
+      openGallery('moments', idx);
+    };
+    item.addEventListener('click', trigger);
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        trigger();
+      }
     });
   });
 
