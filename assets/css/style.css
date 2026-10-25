@@ -1951,15 +1951,16 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 .stack-columns {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 48px;
 }
 
 .stack-column-card {
-  background: var(--bg-card);
+  background: transparent;
   border: none;
-  border-radius: var(--radius-lg);
-  padding: 34px 28px;
-  transition: transform var(--transition), border-color var(--transition);
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  transition: transform var(--transition);
 }
 
 .stack-column-card:hover {
@@ -2196,17 +2197,19 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 .certs-editorial-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 44px;
 }
 
 .cert-box {
-  background: var(--bg-card);
+  background: transparent;
   border: none;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  border-radius: 0;
+  overflow: visible;
+  padding: 0;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
-  transition: all var(--transition);
+  transition: transform var(--transition);
 }
 
 .cert-box:hover {
@@ -2215,10 +2218,18 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
 .cert-thumb-wrap {
   width: 100%;
-  height: 180px;
-  background: #ffffff;
+  height: 195px;
+  background: #0d0f15;
   overflow: hidden;
-  border-bottom: none;
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.65);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cert-box:hover .cert-thumb-wrap {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px -10px rgba(0, 0, 0, 0.85), 0 0 24px rgba(245, 158, 11, 0.12);
 }
 
 .cert-thumb {
@@ -2226,6 +2237,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   height: 100%;
   object-fit: cover;
   object-position: top;
+  border-radius: inherit;
   transition: transform 0.5s ease;
 }
 
@@ -2234,7 +2246,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 }
 
 .cert-details {
-  padding: 24px;
+  padding: 20px 0 0 0;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
