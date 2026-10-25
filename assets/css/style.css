@@ -2196,8 +2196,8 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
    -------------------------------------------------------------------------- */
 .certs-editorial-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 44px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px;
 }
 
 .cert-box {
