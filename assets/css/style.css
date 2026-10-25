@@ -3366,3 +3366,78 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
+
+
+/* --------------------------------------------------------------------------
+   REVOLUTION QUOTE SLIDER RIBBON (Right above Get in Touch)
+   -------------------------------------------------------------------------- */
+.revolution-ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0;
+  margin-top: 10px;
+  margin-bottom: 24px;
+  background: rgba(15, 17, 23, 0.45);
+  border: none;
+  position: relative;
+  mask-image: linear-gradient(90deg, transparent 0%, #000000 7%, #000000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 7%, #000000 93%, transparent 100%);
+}
+
+[data-theme="light"] .revolution-ticker-wrap {
+  background: rgba(241, 245, 249, 0.6);
+}
+
+.revolution-ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  width: max-content;
+  will-change: transform;
+  animation: revTickerSlide 32s linear infinite;
+}
+
+.revolution-ticker-wrap:hover .revolution-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes revTickerSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.rev-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.rev-quote-spark {
+  color: var(--accent-gold);
+  font-size: 1rem;
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+  flex-shrink: 0;
+}
+
+.rev-quote-text {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  font-style: italic;
+}
+
+.rev-quote-author {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--accent-gold-subtle);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
