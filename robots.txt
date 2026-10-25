@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /.git/
+Disallow: /.raw_materials/
+Disallow: /certificate/
+Disallow: /images/
 
 Sitemap: https://hammadjanjua.me/sitemap.xml
