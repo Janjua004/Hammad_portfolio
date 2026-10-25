@@ -1240,10 +1240,10 @@
                   <i class="fa-brands fa-linkedin"></i>
                   <span>Fast Connect via LinkedIn</span>
                 </div>
-                <span class="qr-block-tag">Interactive QR</span>
+                <span class="qr-block-tag">Collaborative QR</span>
               </div>
               <p class="qr-block-desc">
-                Prefer scanning? Watch the code assemble from both sides, scan with your phone, or tap to open directly:
+                Prefer scanning? Watch the matrix shards collaborate from both sides to form the scannable code, or tap to open directly:
               </p>
 
               <div class="qr-interactive-wrapper">
@@ -1255,19 +1255,26 @@
                   <div class="qr-corner-bracket bl"></div>
                   <div class="qr-corner-bracket br"></div>
 
-                  <!-- QR Canvas containing the collaborative converging parts -->
+                  <!-- QR Canvas containing the collaborative converging shards -->
                   <div class="qr-canvas" id="qrCanvas">
-                    <!-- Left Collaborative Part (glides in from left) -->
-                    <div class="qr-part qr-part-left">
-                      <img src="assets/images/linkedin-qr-left.png" alt="LinkedIn QR Left Part" class="qr-part-img" />
-                    </div>
+                    <div class="qr-shard qr-side-left" style="left:0px; top:0px; background-position:0px 0px; --dx:-145px; --dy:-67.5px; --rot:-12deg; --delay:0.00s;"></div>
+                    <div class="qr-shard qr-side-left" style="left:50px; top:0px; background-position:-50px 0px; --dx:-85px; --dy:-67.5px; --rot:-4deg; --delay:0.12s;"></div>
+                    <div class="qr-shard qr-side-right" style="left:100px; top:0px; background-position:-100px 0px; --dx:85px; --dy:-67.5px; --rot:4deg; --delay:0.12s;"></div>
+                    <div class="qr-shard qr-side-right" style="left:150px; top:0px; background-position:-150px 0px; --dx:145px; --dy:-67.5px; --rot:12deg; --delay:0.00s;"></div>
+                    <div class="qr-shard qr-side-left" style="left:0px; top:50px; background-position:0px -50px; --dx:-170px; --dy:-22.5px; --rot:-17deg; --delay:0.05s;"></div>
+                    <div class="qr-shard qr-side-left" style="left:50px; top:50px; background-position:-50px -50px; --dx:-110px; --dy:-22.5px; --rot:-9deg; --delay:0.17s;"></div>
+                    <div class="qr-shard qr-side-right" style="left:100px; top:50px; background-position:-100px -50px; --dx:110px; --dy:-22.5px; --rot:9deg; --delay:0.17s;"></div>
+                    <div class="qr-shard qr-side-right" style="left:150px; top:50px; background-position:-150px -50px; --dx:170px; --dy:-22.5px; --rot:17deg; --delay:0.05s;"></div>
+                    <div class="qr-shard qr-side-left" style="left:0px; top:100px; background-position:0px -100px; --dx:-145px; --dy:22.5px; --rot:-22deg; --delay:0.10s;"></div>
+                    <div class="qr-shard qr-side-left" style="left:50px; top:100px; background-position:-50px -100px; --dx:-85px; --dy:22.5px; --rot:-14deg; --delay:0.22s;"></div>
+                    <div class="qr-shard qr-side-right" style="left:100px; top:100px; background-position:-100px -100px; --dx:85px; --dy:22.5px; --rot:14deg; --delay:0.22s;"></div>
+                    <div class="qr-shard qr-side-right" style="left:150px; top:100px; background-position:-150px -100px; --dx:145px; --dy:22.5px; --rot:22deg; --delay:0.10s;"></div>
+                    <div class="qr-shard qr-side-left" style="left:0px; top:150px; background-position:0px -150px; --dx:-170px; --dy:67.5px; --rot:-27deg; --delay:0.15s;"></div>
+                    <div class="qr-shard qr-side-left" style="left:50px; top:150px; background-position:-50px -150px; --dx:-110px; --dy:67.5px; --rot:-19deg; --delay:0.27s;"></div>
+                    <div class="qr-shard qr-side-right" style="left:100px; top:150px; background-position:-100px -150px; --dx:110px; --dy:67.5px; --rot:19deg; --delay:0.27s;"></div>
+                    <div class="qr-shard qr-side-right" style="left:150px; top:150px; background-position:-150px -150px; --dx:170px; --dy:67.5px; --rot:27deg; --delay:0.15s;"></div>
 
-                    <!-- Right Collaborative Part (glides in from right) -->
-                    <div class="qr-part qr-part-right">
-                      <img src="assets/images/linkedin-qr-right.png" alt="LinkedIn QR Right Part" class="qr-part-img" />
-                    </div>
-
-                    <!-- Seamless unified base (fades in on lock) -->
+                    <!-- Seamless unified base (fades in on lock for 100% scan precision) -->
                     <img src="assets/images/linkedin-qr.png" alt="Muhammad Hammad LinkedIn QR Code" class="qr-unified-img" />
 
                     <!-- Central Seam Collision Flash -->
@@ -1287,18 +1294,6 @@
                     <span class="qr-prompt-text">Tap or scan to connect</span>
                   </div>
                 </a>
-
-                <div class="qr-action-row">
-                  <a href="https://www.linkedin.com/in/muhammad-hammad-972393240" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-outline">
-                    <i class="fa-brands fa-linkedin"></i>
-                    <span>Open Profile</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                  <button type="button" class="btn btn-xs btn-ghost qr-replay-btn" id="replayQrBtn" title="Replay assembling animation">
-                    <i class="fa-solid fa-arrows-rotate"></i>
-                    <span>Replay Animation</span>
-                  </button>
-                </div>
               </div>
             </div>
           </div>

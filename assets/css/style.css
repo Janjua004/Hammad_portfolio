@@ -3207,53 +3207,44 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   border-radius: 10px;
 }
 
-/* The Collaborative Parts */
-.qr-part {
+/* Collaborative Matrix Shards (Multiple Pieces from Left & Right) */
+.qr-shard {
   position: absolute;
-  top: 0;
-  width: 100px;
-  height: 200px;
-  overflow: hidden;
-  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.6s ease, filter 0.6s ease;
+  width: 50px;
+  height: 50px;
+  background-image: url('../images/linkedin-qr.png');
+  background-size: 200px 200px;
+  background-repeat: no-repeat;
+  transition: transform 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28),
+              opacity 0.65s ease,
+              filter 0.65s ease;
+  will-change: transform, opacity, filter;
   z-index: 2;
+  border-radius: 2px;
 }
 
-.qr-part-left {
-  left: 0;
-  transform: translateX(-55px) rotate(-7deg);
-  opacity: 0.12;
-  filter: blur(4px);
+/* Scattered Pre-Assembly State */
+.qr-shard.qr-side-left {
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.6);
+  opacity: 0;
+  filter: blur(5px);
 }
 
-.qr-part-right {
-  right: 0;
-  transform: translateX(55px) rotate(7deg);
-  opacity: 0.12;
-  filter: blur(4px);
+.qr-shard.qr-side-right {
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.6);
+  opacity: 0;
+  filter: blur(5px);
 }
 
-.qr-part-img {
-  width: 100px;
-  height: 200px;
-  display: block;
-  user-select: none;
-  pointer-events: none;
-}
-
-/* When Assembled: Both converge seamlessly */
-.qr-canvas.is-assembled .qr-part-left {
-  transform: translateX(0) rotate(0deg);
+/* Assembled State: Shards collaborate and lock into unified matrix */
+.qr-canvas.is-assembled .qr-shard {
+  transform: translate(0, 0) rotate(0deg) scale(1);
   opacity: 1;
   filter: blur(0);
+  transition-delay: var(--delay);
 }
 
-.qr-canvas.is-assembled .qr-part-right {
-  transform: translateX(0) rotate(0deg);
-  opacity: 1;
-  filter: blur(0);
-}
-
-/* Unified base image that guarantees seamless 100% scannability */
+/* Unified base image that guarantees seamless 100% phone camera scannability */
 .qr-unified-img {
   position: absolute;
   top: 0;
@@ -3262,7 +3253,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   height: 200px;
   display: block;
   opacity: 0;
-  transition: opacity 0.35s ease 0.6s;
+  transition: opacity 0.35s ease 0.65s;
   z-index: 3;
   pointer-events: none;
   user-select: none;
@@ -3278,8 +3269,8 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 6px;
-  margin-left: -3px;
+  width: 8px;
+  margin-left: -4px;
   background: linear-gradient(180deg, rgba(245, 158, 11, 0) 0%, rgba(245, 158, 11, 0.95) 50%, rgba(245, 158, 11, 0) 100%);
   opacity: 0;
   transform: scaleY(0.2);
@@ -3289,12 +3280,12 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 }
 
 .qr-canvas.is-assembled .qr-lock-flash {
-  animation: qrFlashBurst 0.6s ease-out 0.45s forwards;
+  animation: qrFlashBurst 0.65s ease-out 0.5s forwards;
 }
 
 @keyframes qrFlashBurst {
   0% { opacity: 0; transform: scaleY(0.2); }
-  50% { opacity: 1; transform: scaleY(1.2); }
+  50% { opacity: 1; transform: scaleY(1.25); }
   100% { opacity: 0; transform: scaleY(1); }
 }
 
@@ -3305,7 +3296,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   right: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent, #0a66c2 50%, transparent);
-  box-shadow: 0 0 8px #0a66c2, 0 0 14px rgba(10, 102, 194, 0.8);
+  box-shadow: 0 0 8px #0a66c2, 0 0 14px rgba(10, 102, 194, 0.85);
   top: 0;
   opacity: 0;
   z-index: 5;
@@ -3313,7 +3304,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 }
 
 .qr-canvas.is-assembled .qr-laser-beam {
-  animation: qrLaserScan 1.6s ease-in-out 0.75s 2;
+  animation: qrLaserScan 1.6s ease-in-out 0.8s 2;
 }
 
 @keyframes qrLaserScan {
@@ -3342,7 +3333,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   z-index: 6;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
   transform: scale(0);
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s;
   pointer-events: none;
 }
 
@@ -3377,19 +3368,3 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
-.qr-action-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.qr-replay-btn {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}

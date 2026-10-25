@@ -503,15 +503,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   const qrCanvas = document.getElementById('qrCanvas');
   const qrBlock = document.getElementById('linkedinQrBlock');
-  const replayQrBtn = document.getElementById('replayQrBtn');
+  const qrScanCard = document.getElementById('qrScanCard');
 
+  let isAssembling = false;
   function triggerQrAssembly() {
-    if (!qrCanvas) return;
+    if (!qrCanvas || isAssembling) return;
+    isAssembling = true;
     qrCanvas.classList.remove('is-assembled');
-    // Force reflow
-    void qrCanvas.offsetWidth;
+    void qrCanvas.offsetWidth; // Force reflow
     setTimeout(() => {
       qrCanvas.classList.add('is-assembled');
+      setTimeout(() => { isAssembling = false; }, 900);
     }, 60);
   }
 
@@ -530,19 +532,13 @@ document.addEventListener('DOMContentLoaded', () => {
       triggerQrAssembly();
     }
 
-    if (replayQrBtn) {
-      replayQrBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        triggerQrAssembly();
-        const icon = replayQrBtn.querySelector('i');
-        if (icon) {
-          icon.style.transition = 'transform 0.5s ease';
-          icon.style.transform = 'rotate(360deg)';
-          setTimeout(() => { icon.style.transform = ''; }, 500);
+    // Interactive re-assembly on hover after initial assembly
+    if (qrScanCard) {
+      qrScanCard.addEventListener('mouseenter', () => {
+        if (!isAssembling && qrCanvas.classList.contains('is-assembled')) {
+          triggerQrAssembly();
         }
       });
     }
   }
-
 });
