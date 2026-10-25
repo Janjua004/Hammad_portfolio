@@ -1639,19 +1639,20 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 .ocean-traits-stack {
   display: flex;
   flex-direction: column;
-  gap: 60px;
-  margin-top: 36px;
+  gap: 72px;
+  margin-top: 40px;
 }
 
 .ocean-trait-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 52px;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 56px;
   align-items: center;
 }
 
 .ocean-trait-row.reverse-row {
-  direction: rtl;
+  grid-template-columns: 1fr 1.28fr;
+  direction: ltr;
 }
 
 .ocean-trait-row.reverse-row > * {
@@ -1674,41 +1675,41 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   overflow: hidden;
   border: none;
   background: #080a0e;
-  box-shadow: 0 16px 42px -10px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.78);
   cursor: pointer;
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .ocean-img-direct:hover {
   transform: translateY(-4px) scale(1.01);
-  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.9), 0 0 25px rgba(245, 158, 11, 0.15);
+  box-shadow: 0 26px 54px -10px rgba(0, 0, 0, 0.92), 0 0 28px rgba(245, 158, 11, 0.18);
 }
 
-/* Natural aspect ratios expanded to the very corners */
+/* Natural aspect ratios enlarged corner-to-corner */
 .ocean-img-direct.is-landscape {
-  aspect-ratio: 16 / 11;
-  max-height: 440px;
+  aspect-ratio: 16 / 10.5;
+  max-height: 520px;
   width: 100%;
 }
 
 .ocean-img-direct.is-widescreen {
   aspect-ratio: 16 / 10;
-  max-height: 440px;
+  max-height: 520px;
   width: 100%;
 }
 
 .ocean-img-direct.is-tall-portrait {
-  aspect-ratio: 9 / 13;
-  max-height: 520px;
-  max-width: 420px;
+  aspect-ratio: 9 / 13.5;
+  max-height: 620px;
+  max-width: 480px;
   width: 100%;
   margin: 0 auto;
 }
 
 .ocean-img-direct.is-portrait {
   aspect-ratio: 3 / 4;
-  max-height: 480px;
-  max-width: 440px;
+  max-height: 580px;
+  max-width: 480px;
   width: 100%;
   margin: 0 auto;
 }
@@ -1777,9 +1778,9 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
 /* Single-Line Caption Under Image */
 .moment-caption-line {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
-  margin-top: 12px;
+  margin-top: 14px;
   line-height: 1.5;
   display: flex;
   align-items: baseline;
@@ -1790,7 +1791,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
 .moment-caption-line i {
   color: var(--accent-gold);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   flex-shrink: 0;
   transform: translateY(1px);
 }
@@ -1810,18 +1811,18 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .ocean-letter-badge {
-  width: 50px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-md);
   background: var(--accent-gold-subtle);
   border: 1px solid var(--accent-gold);
   color: var(--accent-gold);
   font-family: var(--font-heading);
-  font-size: 1.6rem;
+  font-size: 1.65rem;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -1833,12 +1834,12 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 .ocean-trait-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .ocean-trait-title {
   font-family: var(--font-heading);
-  font-size: 1.65rem;
+  font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-primary);
@@ -1847,16 +1848,16 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
 .ocean-trait-sub {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
 }
 
 .ocean-trait-core {
-  font-size: 1rem;
+  font-size: 1.02rem;
   color: var(--text-primary);
   font-weight: 450;
-  line-height: 1.62;
-  margin-bottom: 18px;
+  line-height: 1.65;
+  margin-bottom: 20px;
 }
 
 .ocean-trait-footer {
@@ -1864,7 +1865,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 14px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-subtle);
   flex-wrap: wrap;
 }
@@ -1877,7 +1878,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
 .ocean-tag {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
   background: var(--bg-surface-elevated);
@@ -1885,127 +1886,35 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   color: var(--text-secondary);
 }
 
-/* Upcoming slots block */
-.ocean-remaining-block {
-  margin-top: 24px;
-  padding: 26px;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.015);
-}
-
-[data-theme="light"] .ocean-remaining-block {
-  background: rgba(0, 0, 0, 0.015);
-  border-color: rgba(0, 0, 0, 0.16);
-}
-
-.remaining-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
-.remaining-title-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.remaining-badge {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.remaining-title-wrap h4 {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  color: var(--text-primary);
-}
-
-.remaining-note {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.remaining-slots-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.remaining-mini-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 16px 10px;
-  border-radius: var(--radius-md);
-  border: 1px dashed var(--border-subtle);
-  background: var(--bg-surface-elevated);
-  text-align: center;
-  transition: border-color var(--transition);
-}
-
-.remaining-mini-slot:hover {
-  border-color: var(--border-strong);
-}
-
-.r-slot-num {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--accent-gold);
-}
-
-.remaining-mini-slot i {
-  font-size: 1.3rem;
-  color: var(--text-muted);
-  opacity: 0.6;
-}
-
-.r-slot-label {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
 @media (max-width: 960px) {
   .ocean-traits-stack {
     gap: 48px;
   }
-  .ocean-trait-row {
+  .ocean-trait-row,
+  .ocean-trait-row.reverse-row {
     grid-template-columns: 1fr;
     gap: 22px;
-  }
-  .ocean-trait-row.reverse-row {
     direction: ltr;
+  }
+  .ocean-trait-row .ocean-visual-box {
+    order: 1;
+  }
+  .ocean-trait-row .ocean-data-card {
+    order: 2;
   }
   .ocean-img-direct.is-landscape,
   .ocean-img-direct.is-widescreen {
     aspect-ratio: 16 / 10;
+    max-height: 420px;
   }
   .ocean-img-direct.is-tall-portrait,
   .ocean-img-direct.is-portrait {
     max-width: 100%;
     aspect-ratio: 3 / 4;
-  }
-  .remaining-slots-grid {
-    grid-template-columns: 1fr;
+    max-height: 480px;
   }
 }
+
 
 /* --------------------------------------------------------------------------
    TECH STACK (Honest 3-Column Layout)
