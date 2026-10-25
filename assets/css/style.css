@@ -2196,8 +2196,8 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
    -------------------------------------------------------------------------- */
 .certs-editorial-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 48px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
 }
 
 .cert-box {
@@ -2218,7 +2218,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 
 .cert-thumb-wrap {
   width: 100%;
-  height: 195px;
+  height: 165px;
   background: #0d0f15;
   overflow: hidden;
   border: none;
@@ -2801,7 +2801,8 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   }
 
   .certs-editorial-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
   }
 
   .contact-editorial-card {
@@ -2855,6 +2856,11 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 }
 
 @media (max-width: 640px) {
+  .certs-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
   .container {
     padding-left: 18px;
     padding-right: 18px;
