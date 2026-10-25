@@ -1223,21 +1223,27 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   gap: 12px;
 }
 
-/* Experience Callout Banner */
+/* Experience Callout Banner (Extended Corner-to-Corner) */
 .work-callout {
-  margin-top: 54px;
-  padding: 30px 36px;
-  border-radius: var(--radius-lg);
+  margin-top: 64px;
+  width: 100%;
+  padding: 34px 0;
+  border-radius: 0;
   border: none;
-  background: var(--bg-card);
+  background: var(--bg-surface);
+  box-shadow: none;
+  transition: background-color var(--transition);
+}
+
+[data-theme="light"] .work-callout {
+  background: #f1f5f9;
+}
+
+.work-callout-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  transition: border-color var(--transition);
-}
-
-.work-callout:hover {
+  gap: 28px;
 }
 
 .callout-tag {
@@ -2835,9 +2841,13 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   }
 
   .work-callout {
+    padding: 30px 0;
+  }
+
+  .work-callout-inner {
     flex-direction: column;
     align-items: flex-start;
-    padding: 24px 20px;
+    gap: 20px;
   }
 
   .hero-name {
