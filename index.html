@@ -643,7 +643,7 @@
           <div class="ocean-traits-stack">
 
             <!-- TRAIT 1: OPENNESS (O) — MOMENT 01 (LANDSCAPE) -->
-            <div class="ocean-trait-row">
+            <div class="ocean-trait-row reveal-on-scroll">
               <div class="ocean-visual-box">
                 <div class="ocean-img-direct is-landscape" role="button" tabindex="0" data-moment-index="0" aria-label="View Moment 01 (Openness) in Fullscreen Lightbox">
                   <picture>
@@ -685,7 +685,7 @@
             </div>
 
             <!-- TRAIT 2: CONSCIENTIOUSNESS (C) — MOMENT 02 (TALL PORTRAIT) -->
-            <div class="ocean-trait-row reverse-row">
+            <div class="ocean-trait-row reverse-row reveal-on-scroll">
               <div class="ocean-data-card">
                 <div class="ocean-trait-header">
                   <div class="ocean-letter-badge">C</div>
@@ -727,7 +727,7 @@
             </div>
 
             <!-- TRAIT 3: EXTRAVERSION (E) — MOMENT 03 (PORTRAIT) -->
-            <div class="ocean-trait-row">
+            <div class="ocean-trait-row reveal-on-scroll">
               <div class="ocean-visual-box">
                 <div class="ocean-img-direct is-portrait" role="button" tabindex="0" data-moment-index="2" aria-label="View Moment 03 (Extraversion) in Fullscreen Lightbox">
                   <picture>
@@ -769,7 +769,7 @@
             </div>
 
             <!-- TRAIT 4: AGREEABLENESS (A) — MOMENT 04 (PORTRAIT) -->
-            <div class="ocean-trait-row reverse-row">
+            <div class="ocean-trait-row reverse-row reveal-on-scroll">
               <div class="ocean-data-card">
                 <div class="ocean-trait-header">
                   <div class="ocean-letter-badge">A</div>
@@ -811,7 +811,7 @@
             </div>
 
             <!-- TRAIT 5: NEUROTICISM / STABILITY (N) — MOMENT 05 (WIDESCREEN MEET) -->
-            <div class="ocean-trait-row">
+            <div class="ocean-trait-row reveal-on-scroll">
               <div class="ocean-visual-box">
                 <div class="ocean-img-direct is-widescreen" role="button" tabindex="0" data-moment-index="4" aria-label="View Moment 05 (Stability) in Fullscreen Lightbox">
                   <picture>
@@ -1232,6 +1232,75 @@
                 <i class="fa-solid fa-paper-plane"></i>
               </button>
             </form>
+
+            <!-- Interactive LinkedIn Assembling QR Showcase -->
+            <div class="linkedin-qr-block reveal-on-scroll" id="linkedinQrBlock">
+              <div class="qr-block-header">
+                <div class="qr-block-title">
+                  <i class="fa-brands fa-linkedin"></i>
+                  <span>Fast Connect via LinkedIn</span>
+                </div>
+                <span class="qr-block-tag">Interactive QR</span>
+              </div>
+              <p class="qr-block-desc">
+                Prefer scanning? Watch the code assemble from both sides, scan with your phone, or tap to open directly:
+              </p>
+
+              <div class="qr-interactive-wrapper">
+                <a href="https://www.linkedin.com/in/muhammad-hammad-972393240" target="_blank" rel="noopener noreferrer" class="qr-scan-card" id="qrScanCard" aria-label="Open Muhammad Hammad LinkedIn Profile">
+                  
+                  <!-- Tech Frame & Corner Brackets -->
+                  <div class="qr-corner-bracket tl"></div>
+                  <div class="qr-corner-bracket tr"></div>
+                  <div class="qr-corner-bracket bl"></div>
+                  <div class="qr-corner-bracket br"></div>
+
+                  <!-- QR Canvas containing the collaborative converging parts -->
+                  <div class="qr-canvas" id="qrCanvas">
+                    <!-- Left Collaborative Part (glides in from left) -->
+                    <div class="qr-part qr-part-left">
+                      <img src="assets/images/linkedin-qr-left.png" alt="LinkedIn QR Left Part" class="qr-part-img" />
+                    </div>
+
+                    <!-- Right Collaborative Part (glides in from right) -->
+                    <div class="qr-part qr-part-right">
+                      <img src="assets/images/linkedin-qr-right.png" alt="LinkedIn QR Right Part" class="qr-part-img" />
+                    </div>
+
+                    <!-- Seamless unified base (fades in on lock) -->
+                    <img src="assets/images/linkedin-qr.png" alt="Muhammad Hammad LinkedIn QR Code" class="qr-unified-img" />
+
+                    <!-- Central Seam Collision Flash -->
+                    <div class="qr-lock-flash"></div>
+
+                    <!-- High-tech Laser Scan Beam -->
+                    <div class="qr-laser-beam"></div>
+
+                    <!-- Center LinkedIn Badge -->
+                    <div class="qr-center-badge">
+                      <i class="fa-brands fa-linkedin-in"></i>
+                    </div>
+                  </div>
+
+                  <div class="qr-scan-prompt">
+                    <span class="qr-live-dot"></span>
+                    <span class="qr-prompt-text">Tap or scan to connect</span>
+                  </div>
+                </a>
+
+                <div class="qr-action-row">
+                  <a href="https://www.linkedin.com/in/muhammad-hammad-972393240" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-outline">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>Open Profile</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <button type="button" class="btn btn-xs btn-ghost qr-replay-btn" id="replayQrBtn" title="Replay assembling animation">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Replay Animation</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
 
         </div>

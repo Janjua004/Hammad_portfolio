@@ -1776,6 +1776,47 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   transform: translateY(-2px);
 }
 
+
+/* Ambient Pulse on OCEAN Letter Badges */
+.ocean-letter-badge {
+  animation: oceanLetterPulse 4s ease-in-out infinite;
+}
+
+@keyframes oceanLetterPulse {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.22);
+    border-color: var(--accent-gold);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(245, 158, 11, 0.45), 0 0 10px rgba(245, 158, 11, 0.6);
+    border-color: rgba(245, 158, 11, 0.9);
+  }
+}
+
+/* Glass Light Reflection Shimmer on Hover */
+.ocean-img-direct::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  transform: rotate(35deg);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ocean-img-direct:hover::before {
+  transform: rotate(35deg) translate(60%, 60%);
+}
+
 /* Single-Line Caption Under Image */
 .moment-caption-line {
   font-size: 0.92rem;
@@ -3045,4 +3086,310 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   .browser-body {
     height: 180px;
   }
+}
+
+
+/* --------------------------------------------------------------------------
+   INTERACTIVE LINKEDIN COLLABORATIVE QR SECTION
+   -------------------------------------------------------------------------- */
+.linkedin-qr-block {
+  margin-top: 32px;
+  padding: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.4);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.linkedin-qr-block:hover {
+  border-color: rgba(10, 102, 194, 0.4);
+  box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.6), 0 0 24px rgba(10, 102, 194, 0.12);
+}
+
+.qr-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.qr-block-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.qr-block-title i {
+  color: #0a66c2;
+  font-size: 1.25rem;
+}
+
+.qr-block-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  background: var(--accent-gold-subtle);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.qr-block-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.qr-interactive-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* The Scan Card Stage */
+.qr-scan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  max-width: 250px;
+  width: 100%;
+}
+
+.qr-scan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px -8px rgba(0, 0, 0, 0.65), 0 0 24px rgba(10, 102, 194, 0.25);
+}
+
+/* High-tech Corner Brackets */
+.qr-corner-bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #0a66c2;
+  border-style: solid;
+  pointer-events: none;
+  transition: border-color var(--transition);
+  opacity: 0.85;
+}
+.qr-corner-bracket.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+.qr-corner-bracket.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+.qr-corner-bracket.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+.qr-corner-bracket.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+
+/* QR Canvas where left and right parts collaborate */
+.qr-canvas {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  background: #ffffff;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* The Collaborative Parts */
+.qr-part {
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 200px;
+  overflow: hidden;
+  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.6s ease, filter 0.6s ease;
+  z-index: 2;
+}
+
+.qr-part-left {
+  left: 0;
+  transform: translateX(-55px) rotate(-7deg);
+  opacity: 0.12;
+  filter: blur(4px);
+}
+
+.qr-part-right {
+  right: 0;
+  transform: translateX(55px) rotate(7deg);
+  opacity: 0.12;
+  filter: blur(4px);
+}
+
+.qr-part-img {
+  width: 100px;
+  height: 200px;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* When Assembled: Both converge seamlessly */
+.qr-canvas.is-assembled .qr-part-left {
+  transform: translateX(0) rotate(0deg);
+  opacity: 1;
+  filter: blur(0);
+}
+
+.qr-canvas.is-assembled .qr-part-right {
+  transform: translateX(0) rotate(0deg);
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* Unified base image that guarantees seamless 100% scannability */
+.qr-unified-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 200px;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease 0.6s;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+}
+
+.qr-canvas.is-assembled .qr-unified-img {
+  opacity: 1;
+}
+
+/* Central Seam Collision Flash */
+.qr-lock-flash {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  margin-left: -3px;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0) 0%, rgba(245, 158, 11, 0.95) 50%, rgba(245, 158, 11, 0) 100%);
+  opacity: 0;
+  transform: scaleY(0.2);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.qr-canvas.is-assembled .qr-lock-flash {
+  animation: qrFlashBurst 0.6s ease-out 0.45s forwards;
+}
+
+@keyframes qrFlashBurst {
+  0% { opacity: 0; transform: scaleY(0.2); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+
+/* Laser Scan Line */
+.qr-laser-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #0a66c2 50%, transparent);
+  box-shadow: 0 0 8px #0a66c2, 0 0 14px rgba(10, 102, 194, 0.8);
+  top: 0;
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.qr-canvas.is-assembled .qr-laser-beam {
+  animation: qrLaserScan 1.6s ease-in-out 0.75s 2;
+}
+
+@keyframes qrLaserScan {
+  0% { top: 0; opacity: 0.9; }
+  50% { top: 198px; opacity: 0.9; }
+  100% { top: 0; opacity: 0.9; }
+}
+
+/* Center LinkedIn Badge */
+.qr-center-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  margin-left: -16px;
+  background: #0a66c2;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  z-index: 6;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s;
+  pointer-events: none;
+}
+
+.qr-canvas.is-assembled .qr-center-badge {
+  transform: scale(1);
+}
+
+/* Scan Prompt */
+.qr-scan-prompt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.qr-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: qrPulse 2s infinite;
+}
+
+@keyframes qrPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.qr-action-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.qr-replay-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
 }

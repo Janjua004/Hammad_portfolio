@@ -498,4 +498,51 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  // =========================================================================
+  // 11. Interactive LinkedIn Collaborative QR Assembly
+  // =========================================================================
+  const qrCanvas = document.getElementById('qrCanvas');
+  const qrBlock = document.getElementById('linkedinQrBlock');
+  const replayQrBtn = document.getElementById('replayQrBtn');
+
+  function triggerQrAssembly() {
+    if (!qrCanvas) return;
+    qrCanvas.classList.remove('is-assembled');
+    // Force reflow
+    void qrCanvas.offsetWidth;
+    setTimeout(() => {
+      qrCanvas.classList.add('is-assembled');
+    }, 60);
+  }
+
+  if (qrBlock && qrCanvas) {
+    if ('IntersectionObserver' in window) {
+      const qrObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            triggerQrAssembly();
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      qrObserver.observe(qrBlock);
+    } else {
+      triggerQrAssembly();
+    }
+
+    if (replayQrBtn) {
+      replayQrBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        triggerQrAssembly();
+        const icon = replayQrBtn.querySelector('i');
+        if (icon) {
+          icon.style.transition = 'transform 0.5s ease';
+          icon.style.transform = 'rotate(360deg)';
+          setTimeout(() => { icon.style.transform = ''; }, 500);
+        }
+      });
+    }
+  }
+
 });
