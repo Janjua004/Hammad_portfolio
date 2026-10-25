@@ -229,16 +229,18 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Moments in Motion — Personal Archive',
       url: '#moments',
       captions: [
-        'Moment #01 — Openness (Intellectual Curiosity & Innovation)',
-        'Moment #02 — Conscientiousness (Disciplined Craftsmanship & Detail)',
-        'Moment #03 — Extraversion (Proactive Collaboration & Presence)',
-        'Moment #04 — Agreeableness (Deep User Empathy & Harmony)'
+        'Moment #01 — IT Support operations at AGHS Law Firm',
+        'Moment #02 — Client strategy consultation with visitor from Spain',
+        'Moment #03 — Engineering web solutions during internship at Bitlogicx',
+        'Moment #04 — Student life & campus moments at The Superior University',
+        'Moment #05 — Remote consultation with first international client from Turkey'
       ],
       images: [
         'assets/images/moments/moment-1.webp',
         'assets/images/moments/moment-2.webp',
         'assets/images/moments/moment-3.webp',
-        'assets/images/moments/moment-4.webp'
+        'assets/images/moments/moment-4.webp',
+        'assets/images/moments/moment-5.webp'
       ]
     }
   };
