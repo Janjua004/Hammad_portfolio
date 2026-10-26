@@ -1404,6 +1404,11 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   border-top: none;
 }
 
+.ocean-section .about-frameworks-block {
+  margin-top: 0;
+  padding-top: 0;
+}
+
 .frameworks-header {
   text-align: center;
   max-width: 720px;
