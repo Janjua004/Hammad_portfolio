@@ -13,13 +13,13 @@ dist/
 .idea/
 
 # Raw User Uploads / Source Materials (All production assets are in /assets)
-.raw_materials/
-certificate/
-images/
-duatrends.com images/
-jtechcontrol.com images/
-pktools.tech images/
-Foundation Website & System*
+/.raw_materials/
+/certificate/
+/images/
+/duatrends.com images/
+/jtechcontrol.com images/
+/pktools.tech images/
+/Foundation Website & System*
 /Profile.pdf
 /Hammad-2026.pdf
 profile image.png
