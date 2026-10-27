@@ -19,8 +19,6 @@ A high-performance personal developer portfolio built with modern **HTML5, CSS3,
   - LinkedIn Marketing Measurement Certification (`ydndmfeks3uj`) with verification link.
   - Web Development Certification (`CC-ZD89FQZA`).
   - An Introduction to Software Development (The Open University / OpenLearn).
-- **Strategic Behavioral Framework**:
-  - **The OCEAN Model**: Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism — Big Five personality framework used to understand and authentically communicate who you are.
 - **Interactive Career & Academic Timeline**: Experience at **Bitlogicx** (Full Stack Laravel Developer) & Software Engineering at **The Superior University**.
 - **Interactive Contact Hub**:
   - One-click "Copy Email to Clipboard" with toast notification.

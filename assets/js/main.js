@@ -224,24 +224,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'assets/images/projects/rayyan-foundation/6.webp',
         'assets/images/projects/rayyan-foundation/7.webp'
       ]
-    },
-    moments: {
-      title: 'Moments in Motion — Personal Archive',
-      url: '#moments',
-      captions: [
-        'Moment #01 — IT Support operations at AGHS Law Firm',
-        'Moment #02 — Client strategy consultation with visitor from Spain',
-        'Moment #03 — Engineering web solutions during internship at Bitlogicx',
-        'Moment #04 — Student life & campus moments at The Superior University',
-        'Moment #05 — Remote consultation with first international client from Turkey'
-      ],
-      images: [
-        'assets/images/moments/moment-1.webp',
-        'assets/images/moments/moment-2.webp',
-        'assets/images/moments/moment-3.webp',
-        'assets/images/moments/moment-4.webp',
-        'assets/images/moments/moment-5.webp'
-      ]
     }
   };
 
@@ -297,16 +279,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!p) return;
 
     const list = p.images;
-    const isMoments = activeProject === 'moments';
-    modalCounter.textContent = `${isMoments ? 'Moment ' : 'Image '}${activeIndex + 1} of ${list.length}`;
+    modalCounter.textContent = `Image ${activeIndex + 1} of ${list.length}`;
+    modalProjectTitle.textContent = p.title;
 
-    if (isMoments && p.captions && p.captions[activeIndex]) {
-      modalProjectTitle.textContent = p.captions[activeIndex];
-    } else {
-      modalProjectTitle.textContent = p.title;
-    }
-
-    if (p.url && !p.url.startsWith('#')) {
+    if (p.url) {
       modalLiveLink.style.display = 'inline-flex';
       modalLiveLink.href = p.url;
     } else {
@@ -368,21 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // The OCEAN Model Living Moments Lightbox Trigger
-  document.querySelectorAll('.ocean-img-direct, .ocean-img-zoom, .open-moment-modal-btn').forEach(elem => {
-    const trigger = (e) => {
-      e.stopPropagation();
-      const idx = parseInt(elem.getAttribute('data-moment-index') || '0', 10);
-      openGallery('moments', idx);
-    };
-    elem.addEventListener('click', trigger);
-    elem.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        trigger(e);
-      }
-    });
-  });
+
 
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeGallery);
   if (modalBackdrop) modalBackdrop.addEventListener('click', closeGallery);
