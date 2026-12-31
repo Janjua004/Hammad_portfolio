@@ -1,0 +1,28 @@
+# System & Environment
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# Development & Temporary
+_*.py
+node_modules/
+dist/
+.vscode/
+.idea/
+
+# Raw User Uploads / Source Materials (All production assets are in /assets)
+/.raw_materials/
+/certificate/
+/images/
+/duatrends.com images/
+/jtechcontrol.com images/
+/pktools.tech images/
+/Foundation Website & System*
+/Profile.pdf
+/Hammad-2026.pdf
+profile image.png
+profile-cutout-cropped.png
+profile-transparent.png
+ccgs.pdf

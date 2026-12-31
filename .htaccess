@@ -1,0 +1,40 @@
+# ----------------------------------------------------------------------
+# SECURITY HARDENING & DIRECTORY PROTECTION
+# ----------------------------------------------------------------------
+
+# 1. Disable Directory Listing / Browsing (Prevents viewing folder contents)
+Options -Indexes
+
+# 2. Block access to hidden files (.git, .env, .htaccess, etc.) and backups
+<FilesMatch "^\.|\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist|env|md)|~">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 3. Block sensitive folders from web access
+RewriteEngine On
+RewriteRule ^(\.git|\.raw_materials|certificate|images) - [F,L]
+
+# 4. HTTP Security Headers
+<IfModule mod_headers.c>
+    # Prevent MIME sniffing
+    Header set X-Content-Type-Options "nosniff"
+
+    # Prevent Clickjacking / Framing
+    Header set X-Frame-Options "DENY"
+
+    # Cross-site scripting filter
+    Header set X-XSS-Protection "1; mode=block"
+
+    # Strict Referrer policy
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Restrict browser APIs
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+    # HTTP Strict Transport Security (HSTS)
+    Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+</IfModule>
+
+# 5. Disable Server Signature
+ServerSignature Off
