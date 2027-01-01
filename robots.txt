@@ -3,6 +3,5 @@ Allow: /
 Disallow: /.git/
 Disallow: /.raw_materials/
 Disallow: /certificate/
-Disallow: /images/
 
 Sitemap: https://hammad.runs-on.dev/sitemap.xml

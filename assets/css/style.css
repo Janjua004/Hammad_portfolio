@@ -1381,7 +1381,7 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
   margin-bottom: 8px;
 }
 
-.principle-box h4 {
+.principle-box h3 {
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
