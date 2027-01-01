@@ -5,4 +5,4 @@ Disallow: /.raw_materials/
 Disallow: /certificate/
 Disallow: /images/
 
-Sitemap: https://hammadjanjua.me/sitemap.xml
+Sitemap: https://hammad.runs-on.dev/sitemap.xml
