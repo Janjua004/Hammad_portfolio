@@ -1,0 +1,27 @@
+# Muhammad Hammad
+
+> Muhammad Hammad is a full stack web developer based in Lahore, Pakistan. He builds Laravel, PHP, MySQL and React web applications, e-commerce stores, SaaS-style platforms and business websites.
+
+Muhammad Hammad (also known as Hammad Janjua) works as a Full Stack Laravel Developer at Bitlogicx and takes on freelance and pro bono projects. He is a Software Engineering undergraduate at The Superior University, Lahore.
+
+## Skills
+
+- Backend: Laravel, PHP, MySQL, Eloquent ORM, RESTful APIs, RBAC authentication
+- Frontend: React.js, Vue.js, modern JavaScript, responsive CSS
+- Architecture: database normalization, system architecture, performance optimization, web security
+
+## Selected work
+
+- PKTools.tech — suite of online web utilities
+- Dua Trends — modern apparel and fashion e-commerce store
+- J-Tech Control — industrial automation portal
+- Rayyan Foundation — pro bono web portal and management system
+
+## Contact
+
+- Site: https://hammad.runs-on.dev/
+- Email: hammadjanjua004@gmail.com
+- Phone: +92 325 9964045
+- LinkedIn: https://www.linkedin.com/in/muhammad-hammad-972393240
+- GitHub: https://github.com/Janjua004
+- Instagram: https://www.instagram.com/hammadjanjua004/
